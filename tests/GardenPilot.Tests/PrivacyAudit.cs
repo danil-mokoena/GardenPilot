@@ -17,9 +17,16 @@ internal static class PrivacyAudit
             .Where(p => !p.Split(Path.DirectorySeparatorChar).Any(x => x is "obj" or "bin"));
         foreach (var path in files)
         {
-            var source = File.ReadAllText(path);
-            Require(!Regex.IsMatch(source, @"\b(HttpClient|WebClient|WebRequest|Socket|TcpClient|UdpClient|ProcessStartInfo|DllImport|LibraryImport|NativeLibrary|RegistryKey|OpenLink)\b|\bProcess\s*\.|Assembly\s*\.\s*Load|SendChat|SendMessage|ContentId|AccountId|File\.|Directory\."), "Unreviewed sensitive API: " + path);
-            Require(!Regex.IsMatch(source, "https?://"), "Unexpected runtime endpoint: " + path);
+            var source = File.ReadAllText(path).Replace("\r\n", "\n");
+            var file = Path.GetFileName(path);
+            Require(!Regex.IsMatch(source, @"\b(HttpClient|WebClient|WebRequest|Socket|TcpClient|UdpClient|ProcessStartInfo|DllImport|LibraryImport|NativeLibrary|RegistryKey)\b|\bProcess\s*\.|Assembly\s*\.\s*Load|SendChat|SendMessage|ContentId|AccountId|File\.|Directory\."), "Unreviewed sensitive API: " + path);
+            // Same reviewed exception as FatePilot: the About page's Ko-fi button opens one fixed address in the browser.
+            var urls = Regex.Matches(source, "https?://[^\"\\s]+").Select(m => m.Value).ToArray();
+            Require(urls.Length == 0 || (file == "MainWindow.cs" && urls.SequenceEqual(new[] { "https://ko-fi.com/mokoena" })), "Unexpected runtime endpoint: " + path);
+            if (source.Contains("OpenLink"))
+                Require(file == "MainWindow.cs" && Regex.Matches(source, "OpenLink\\(").Count == 1
+                    && source.Contains("if (Dalamud.Interface.Components.ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Heart, \"Buy my cat a treat\"))\n            Dalamud.Utility.Util.OpenLink(\"https://ko-fi.com/mokoena\");"),
+                    "Browser must be opened only by the reviewed Ko-fi button");
         }
     }
 
@@ -55,6 +62,7 @@ internal static class PrivacyAudit
             foreach (var code in new[] { "en", "ja", "de", "fr", "pt-BR", "es" })
                 Require(resources.Contains("GardenPilot.Localization." + code + ".json"), "Missing embedded language: " + code);
             Require(resources.Contains("GardenPilot.Assets.logo.png"), "Logo must be bundled locally");
+            Require(resources.Contains("GardenPilot.Assets.cat.png"), "Cat portrait must be bundled locally");
         }
     }
 
