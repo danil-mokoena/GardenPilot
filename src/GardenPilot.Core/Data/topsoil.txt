@@ -1,0 +1,11 @@
+# Source: https://www.ffxivgardening.com/topsoil-gathering (extracted 2026-11-28).
+# item|grade|type|effect|node level|zone (x, y)|node|Eorzea hour the unspoiled node appears (-1 = hidden item, any time)
+7758|1|La Noscean|Quality|30|Lower La Noscea (26, 15)|Hidden|-1
+7759|2|La Noscean|Quality|50|Lower La Noscea (21, 35)|Hidden|-1
+7760|3|La Noscean|Quality|50|Middle La Noscea (24, 27)|Unspoiled ★ slot 8|19
+7761|1|Shroud|Yield|50|East Shroud (20, 27)|Hidden|-1
+7762|2|Shroud|Yield|50|East Shroud (18, 25)|Hidden|-1
+7763|3|Shroud|Yield|50|South Shroud (15, 29)|Unspoiled ★ slot 8|6
+7764|1|Thanalan|Cross chance|30|Eastern Thanalan (24, 19)|Hidden|-1
+7765|2|Thanalan|Cross chance|50|Western Thanalan (17, 28)|Hidden|-1
+7766|3|Thanalan|Cross chance|50|Western Thanalan (17, 28)|Unspoiled ★ slot 8|5

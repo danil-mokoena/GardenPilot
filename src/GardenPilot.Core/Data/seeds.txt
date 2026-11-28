@@ -1,0 +1,108 @@
+# Source: https://www.ffxivgardening.com/seed-list (extracted 2026-11-27). id|name|type|grow|wilt|source|node level|ilvl|seed item|gardening seed row
+13|Ala Mhigan Mustard|Herb & Nut|5 Days|48 Hours|Eastern Thanalan (14, 21)|25|23|7738|24
+93|Allagan Melon|Minion|7 Days|24 Hours|Material Supplier (Housing District)|--|1|30364|94
+22|Almond|Herb & Nut|5 Days|48 Hours|Eastern La Noscea (19, 25)|40|40|7744|30
+70|Althyk Lavender|Herb & Nut|0.92 Days|--|GC Seals / Resident Caretaker|--|150|15855|77
+28|Apricot|Deluxe Fruit|6 Days|36 Hours|Crossbreed Only|--|55|7751|37
+88|Arum|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|24165|88
+34|Azeyma Rose|Deluxe Herb & Nut|6 Days|36 Hours|Crossbreed Only|--|55|7746|32
+8|Black Pepper|Herb & Nut|5 Days|48 Hours|Central Thanalan (25, 20)|15|14|7737|23
+21|Blood Currant|Fruit|5 Days|48 Hours|South Shroud (21, 28)|40|36|7730|16
+65|Blood Pepper|Deluxe Vegetable|7 Days|24 Hours|Crossbreed Only|--|160|13755|69
+83|Brightlily|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|20795|83
+43|Broombush|Deluxe Herb & Nut|7 Days|24 Hours|Crossbreed Only|0|70|7757|43
+98|Byregotia|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|37302|98
+91|Campanula|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|28175|91
+95|Carnation|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|32812|95
+104|Cattleya|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|44832|104
+14|Chamomile|Herb & Nut|5 Days|48 Hours|Upper La Noscea (14, 25)|25|24|7740|26
+106|Champa|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|46803|106
+67|Chive|Deluxe Vegetable|5 Days|48 Hours|Crossbreed Only|--|136|13766|66
+101|Chrysanthemum|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|40686|101
+63|Cieldalaes Pineapple|Chocobo Food|2 Days|--|Hunt Billmaster|--|45|8179|63
+80|Cloud Acorn|Herb & Nut|1 Day|--|Material Supplier (Housing District)|--|148|17547|81
+84|Cloudsbreath|Deluxe Herb & Nut|5 Days|48 Hours|Crossbreed Only / Airship Ventures (Rank 50)|--|1|20792|84
+6|Coerthan Carrot|Vegetable|5 Days|48 Hours|Western Thanalan (23, 20)|15|13|7717|3
+69|Coerthan Tea|Herb & Nut|5 Days|48 Hours|Coerthas Western Highlands (31, 20) (Slot 3 @ 10AM/PM)|55|125|13768|68
+94|Cosmos|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|30365|93
+31|Curiel Root|Chocobo Food|5 Days|48 Hours|Crossbreed Only|--|55|8169|44
+87|Dahlia|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|22589|87
+82|Daisy|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|17996|82
+54|Dalamud Popoto Set|Deluxe Vegetable|6 Days|36 Hours|Crossbreed Only|--|55|7749|35
+59|Doman Plum|Chocobo Food|2 Days|--|Hunt Billmaster|--|45|8175|59
+26|Dzemael Tomato|Vegetable|5 Days|48 Hours|Eastern La Noscea (Slot 1 @ 1PM)|50|51|7724|10
+76|Earthlight|Elemental|0.75 Days|--|Lower La Noscea (25, 25)|15|1|15868|74
+47|Eggplant Knight|Minion|7 Days|24 Hours|Crossbreed Only|--|70|8185|52
+9|Faerie Apple|Fruit|5 Days|48 Hours|East Shroud (15, 27)|20|16|7727|13
+73|Firelight|Elemental|0.75 Days|--|Middle La Noscea (23, 18)|15|1|15865|71
+55|Garlic Cloves|Herb & Nut|5 Days|48 Hours|Western Thanalan (22, 22)|10|11|7735|21
+44|Garlic Jester|Minion|7 Days|24 Hours|Crossbreed Only|--|70|8186|53
+49|Glazenut|Deluxe Fruit|7 Days|24 Hours|Crossbreed Only|--|70|7756|42
+11|Gysahl Greens|Chocobo Food|3 Days|24 Hours|Crossbreed Only|--|20|8572|57
+40|Halone Gerbera|Deluxe Herb & Nut|6 Days|36 Hours|Crossbreed Only|--|55|7745|31
+64|Han Lemon|Chocobo Food|2 Days|--|Hunt Billmaster|--|45|8180|64
+25|Honey Lemon|Fruit|5 Days|48 Hours|Eastern La Noscea (Slot 1 @ 5AM)|50|51|7733|19
+92|Hyacinth|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|28947|92
+90|Hydrangea|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|27320|90
+74|Icelight|Elemental|0.75 Days|--|Western La Noscea (31, 29)|20|1|15866|72
+42|Jute|Deluxe Herb & Nut|7 Days|24 Hours|Crossbreed Only|0|70|7755|41
+51|Krakka Root|Chocobo Food|3 Days|24 Hours|Material Supplier (Housing District)|--|70|8182|49
+36|La Noscean Leek|Deluxe Vegetable|6 Days|36 Hours|Crossbreed Only|--|55|7752|38
+5|La Noscean Lettuce|Vegetable|5 Days|48 Hours|Middle La Noscea (22, 19)|15|13|7718|4
+1|La Noscean Orange|Fruit|5 Days|48 Hours|Lower La Noscea (32, 16)|10|7|7725|11
+4|Lavender|Herb & Nut|5 Days|48 Hours|Central Shroud (21, 23)|15|12|7736|22
+77|Levinlight|Elemental|0.75 Days|--|Central Thanalan (25, 19)|15|1|15869|75
+89|Lily of the Valley|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|24541|89
+18|Linseed|Herb & Nut|5 Days|48 Hours|South Shroud (21, 28)|35|31|7741|27
+2|Lowland Grape|Fruit|5 Days|48 Hours|Lower La Noscea (26, 22)|15|11|7726|12
+102|Lupin|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|41160|102
+60|Mamook Pear|Chocobo Food|2 Days|--|Hunt Billmaster|--|45|8176|60
+45|Mandragora Queen|Minion|7 Days|24 Hours|Crossbreed Only|--|70|8188|55
+20|Mandrake|Herb & Nut|5 Days|48 Hours|Eastern La Noscea (26, 29)|35|33|7743|29
+19|Midland Basil|Herb & Nut|5 Days|48 Hours|Eastern La Noscea (26, 29)|35|32|7742|28
+17|Midland Cabbage|Vegetable|5 Days|48 Hours|North Shroud (22, 26)|30|28|7723|9
+15|Millioncorn|Vegetable|5 Days|48 Hours|Eastern Thanalan (14, 20)|25|25|7721|7
+32|Mimett Gourd|Chocobo Food|5 Days|48 Hours|Crossbreed Only|--|55|8171|46
+23|Mirror Apple|Fruit|5 Days|48 Hours|Coerthas Central Highlands (22, 18)|45|42|7731|17
+100|Morning Glory|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|39460|100
+96|Moth Orchid|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|33306|96
+41|Nymeia Lily|Deluxe Herb & Nut|6 Days|36 Hours|Crossbreed Only|--|55|7747|33
+62|O'Ghomoro Berry|Chocobo Food|2 Days|--|Hunt Billmaster|--|45|8178|62
+66|Old World Fig|Fruit|5 Days|48 Hours|Dravanian Forelands (27, 14) (Slot 1 @ 2AM/PM)|50|115|13765|65
+72|Oldrose|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|14007|70
+7|Olive|Vegetable|5 Days|48 Hours|Lower La Noscea (26, 22)|15|13|7719|5
+52|Onion Prince|Minion|7 Days|24 Hours|Crossbreed Only|--|70|8184|51
+33|Pahsana Fruit|Chocobo Food|5 Days|48 Hours|Crossbreed Only|--|55|8173|48
+105|Paperflower|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|47950|105
+3|Paprika|Vegetable|5 Days|48 Hours|Western La Noscea (32, 29)|20|11|7715|1
+56|Pearl Ginger Root|Herb & Nut|5 Days|48 Hours|Eastern Thanalan (14, 21)|--|24|7739|25
+37|Pearl Roselle|Deluxe Herb & Nut|6 Days|36 Hours|Crossbreed Only|--|55|8167|56
+68|Pearl Sprout|Vegetable|5 Days|48 Hours|Coerthas Western Highlands (31, 20) (Slot 2 @ 10AM/PM)|55|125|13767|67
+12|Pixie Plum|Fruit|5 Days|48 Hours|Upper La Noscea (14, 25)|25|21|7729|15
+53|Popoto Set|Vegetable|5 Days|48 Hours|Eastern Thanalan (16, 29)|20|18|7720|6
+27|Prickly Pineapple|Fruit|5 Days|48 Hours|Eastern La Noscea (Slot 1 @ 9AM)|50|51|7734|20
+24|Rolanberry|Fruit|5 Days|48 Hours|Upper La Noscea (34, 24)|45|43|7732|18
+85|Royal Fern|Deluxe Vegetable|5 Days|24 Hours|Crossbreed Only|--|1|20794|85
+29|Royal Kukuru|Deluxe Fruit|6 Days|36 Hours|Crossbreed Only|--|55|7750|36
+81|Shroud Cherry|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|17546|80
+30|Shroud Tea|Deluxe Herb & Nut|6 Days|36 Hours|Crossbreed Only|--|55|7753|39
+35|Star Anise|Deluxe Herb & Nut|6 Days|36 Hours|Crossbreed Only|--|55|7748|34
+10|Sun Lemon|Fruit|5 Days|48 Hours|Lower La Noscea (35, 16)|20|17|7728|14
+103|Sunflower|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|43962|103
+99|Sweet Pea|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|38659|99
+38|Sylkis Bud|Chocobo Food|5 Days|48 Hours|Crossbreed Only|--|55|8170|45
+39|Tantalplant|Chocobo Food|5 Days|48 Hours|Crossbreed Only|--|55|8172|47
+107|Tea Flower|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|49773|107
+46|Thavnairian Onion|Chocobo Food|10 Days|24 Hours|Crossbreed Only|--|70|8183|50
+50|Tomato King|Minion|7 Days|24 Hours|Crossbreed Only|--|70|8187|54
+97|Triteleia|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|35744|97
+86|Tulip|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|21875|86
+48|Umbrella Fig|Deluxe Fruit|7 Days|24 Hours|Crossbreed Only|--|70|7754|40
+61|Valfruit|Chocobo Food|2 Days|--|Hunt Billmaster|--|45|8177|61
+79|Viola|Flowerpot|1 Day|--|Material Supplier (Flowerpot Only)|--|1|16016|79
+71|Voidrake|Herb & Nut|0.5 Days|--|GC Seals / Resident Caretaker|--|55|15856|78
+78|Waterlight|Elemental|0.75 Days|--|Western Thanalan (24, 18)|15|1|15870|76
+57|Wild Onion Set|Vegetable|5 Days|48 Hours|Western Thanalan (22, 22)|15|12|7716|2
+75|Windlight|Elemental|0.75 Days|--|Central Shroud (21, 23)|15|1|15867|73
+16|Wizard Eggplant|Vegetable|5 Days|48 Hours|North Shroud (22, 26)|30|27|7722|8
+58|Xelphatol Apple|Chocobo Food|2 Days|--|Hunt Billmaster|--|45|8174|58
