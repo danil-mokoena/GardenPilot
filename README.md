@@ -5,7 +5,7 @@
 
 GardenPilot is an independent Dalamud plugin for FFXIV gardening. Pick the seed you want and it works out the chain of intercrosses from the seeds you can get, plants it, tends and harvests your garden and flowerpots, all drawn on screen. Sister plugin of FatePilot: same look, themes and build/validation pipeline.
 
-**Version:** 0.6.1 · **Dalamud API:** 15 · **Build:** .NET 10 / C# · `/gardenpilot`
+**Version:** 0.6.2 · **Dalamud API:** 15 · **Build:** .NET 10 / C# · `/gardenpilot`
 
 ## Installation
 
@@ -14,6 +14,11 @@ GardenPilot is an independent Dalamud plugin for FFXIV gardening. Pick the seed 
 3. Open `/xlplugins`, search for **GardenPilot** and install it. Open it with `/gardenpilot`.
 
 Optional: [vnavmesh](https://github.com/awgil/ffxiv_navmesh) lets GardenPilot walk to your garden when another plugin (FatePilot) asks for care.
+
+## Fixed in 0.6.2
+
+- **Layout on narrower windows.** Plan steps show their details on their own line (they no longer wrap letter by letter), the bed layout moves below the steps when the window is too narrow for both, the planting order is a small table, and the Seeds page's "Used for" column fits its icons.
+- **About page** now matches FatePilot's: the cat portrait and the Ko-fi button (the only link GardenPilot opens, reviewed by the privacy audit).
 
 ## New in 0.6.1 — Diagnostics
 
