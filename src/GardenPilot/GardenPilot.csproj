@@ -1,0 +1,20 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.6.0</Version>
+    <Author>Mokoena</Author>
+    <Name>GardenPilot</Name>
+    <Punchline>Plant the plan. Harvest the rare.</Punchline>
+    <Description>Gardening planner and caretaker: pick the seed you want and GardenPilot works out the chain of intercrosses, plants it, tends and harvests your garden, all drawn on screen. /gardenpilot</Description>
+    <RepoUrl>https://github.com/danil-mokoena/GardenPilot</RepoUrl>
+    <IconUrl>https://raw.githubusercontent.com/danil-mokoena/GardenPilot/main/src/GardenPilot/Assets/icon.png</IconUrl>
+    <Tags>gardening;housing;planner;automation</Tags>
+    <AcceptsFeedback>false</AcceptsFeedback>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../GardenPilot.Core/GardenPilot.Core.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Localization/*.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Assets/logo.png" /></ItemGroup>
+  <ItemGroup><Content Include="Assets/icon.png" Link="images/icon.png" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>
