@@ -273,6 +273,17 @@ Test("The planner never picks a pair the community lists as dead when another pa
     Assert(plan.Steps.All(s => !Knowledge.IsDead(s.A, s.B)), string.Join(";", plan.Steps));
 });
 
+Test("A probe opens the menu, reads it and quits without acting, even on the wrong bed", () =>
+{
+    var g = new FakeGarden { WrongHeaderBed = 5 };
+    g.Beds[0] = ("Curiel Root", 4);
+    var runner = new GardenRunner(g);
+    runner.Start([new BedJob("house|1", 0, JobKind.Probe, PatchNumber: 1)]);
+    g.Run(runner);
+    Assert(runner.Results.Single().Success && g.Actions.SequenceEqual(["open 1", "Quit 1"]), string.Join(";", g.Actions));
+    Assert(g.Beds[0] == ("Curiel Root", 4));
+});
+
 var failed = 0;
 foreach (var (name, run) in tests)
 {
