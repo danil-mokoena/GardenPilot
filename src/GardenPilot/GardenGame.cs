@@ -200,11 +200,15 @@ internal sealed unsafe partial class GardenGame : IGardenGame
             if (addon == null) return [];
             var menu = addon->PopupMenu.PopupMenu;
             var list = new List<MenuKind>();
+            var texts = new List<string>();
             for (var i = 0; i < menu.EntryCount && i < 16; i++)
             {
                 var text = MemoryHelper.ReadSeStringNullTerminated((nint)menu.EntryNames[i].Value).TextValue.Trim();
                 list.Add(menuTexts.GetValueOrDefault(text, MenuKind.Unknown));
+                texts.Add(text);
             }
+            LastMenuOptions = texts.Zip(list).Select(p => $"{p.First} → {p.Second}").ToList();
+            LastMenuAt = DateTime.Now;
             return list;
         }
     }
@@ -219,6 +223,7 @@ internal sealed unsafe partial class GardenGame : IGardenGame
             {
                 if (value.Type is not (AtkValueType.String or AtkValueType.ManagedString or AtkValueType.ConstString)) continue;
                 var text = MemoryHelper.ReadSeStringNullTerminated((nint)value.String.Value).TextValue;
+                if (text.Length > 0) LastMenuHeader = text;
                 var numbers = Digits().Matches(text).Select(m => int.Parse(m.Value)).Where(n => n is > 0 and <= 8).ToList();
                 if (numbers.Count == 2) { Learn(numbers); return numbers; }
             }

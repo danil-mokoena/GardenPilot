@@ -94,6 +94,19 @@ internal sealed class GardenService
         return true;
     }
 
+    // Diagnostics: open one bed's menu, read it and Quit. Never tends, harvests or plants.
+    public string? Probe(string key, int bed)
+    {
+        if (IsBusy) return L.T("Já estou cuidando do jardim.");
+        if (Game.Blocked is { } blocked) return L.T("Não dá para cuidar agora: {0}.", blocked);
+        var view = Game.Patches.FirstOrDefault(p => p.Key == key);
+        if (view == null || !Game.InReach(key)) return L.T("Chegue perto dele primeiro.");
+        anchor = Services.Objects.LocalPlayer?.Position;
+        notice = null;
+        Runner.Start([new BedJob(key, bed, JobKind.Probe, PatchNumber: view.PatchNumber)]);
+        return null;
+    }
+
     // Care for one patch or flowerpot that is in reach (e.g. to apply a colour right away).
     public string? CareFor(string key)
     {

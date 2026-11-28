@@ -10,7 +10,7 @@ namespace GardenPilot;
 
 internal sealed partial class MainWindow(Configuration config, GardenService garden)
 {
-    private enum Page { Garden, Pots, Planner, Seeds, Guide, About, Settings }
+    private enum Page { Garden, Pots, Planner, Seeds, Guide, Diagnostics, About, Settings }
     private Page page;
     private bool open;
     private readonly SeedCatalog seeds = new();
@@ -56,6 +56,7 @@ internal sealed partial class MainWindow(Configuration config, GardenService gar
         NavItem(Page.Planner, FontAwesomeIcon.ProjectDiagram, L.T("Planejador"));
         NavItem(Page.Seeds, FontAwesomeIcon.Seedling, L.T("Sementes"));
         NavItem(Page.Guide, FontAwesomeIcon.BookOpen, L.T("Guia"));
+        NavItem(Page.Diagnostics, FontAwesomeIcon.Stethoscope, L.T("Diagnóstico"));
         var navRow = 32 * scale + ImGui.GetStyle().ItemSpacing.Y;
         var footer = navRow * 2 + ImGui.GetTextLineHeightWithSpacing() + ImGui.GetStyle().ItemSpacing.Y * 3;
         if (ImGui.GetContentRegionAvail().Y > footer) ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ImGui.GetContentRegionAvail().Y - footer);
@@ -77,6 +78,7 @@ internal sealed partial class MainWindow(Configuration config, GardenService gar
             case Page.Planner: PageTitle(L.T("Planejador"), L.T("Escolha a semente que você quer: o GardenPilot monta os cruzamentos, o canteiro e a ordem de plantio.")); DrawPlanner(); break;
             case Page.Seeds: PageTitle(L.T("Sementes"), L.T("Todas as sementes conhecidas, quantas você tem e como obtê-las.")); DrawSeeds(); break;
             case Page.Guide: PageTitle(L.T("Guia"), L.T("Como o cruzamento funciona no jogo.")); DrawGuide(); break;
+            case Page.Diagnostics: PageTitle(L.T("Diagnóstico"), L.T("O que o GardenPilot lê do jogo, para conferir antes de deixá-lo agir.")); DrawGardenStatus(); DrawDiagnostics(); break;
             case Page.About: DrawAbout(); break;
             case Page.Settings: PageTitle(L.T("Configurações"), L.T("Idioma e aparência.")); DrawSettings(); break;
         }
