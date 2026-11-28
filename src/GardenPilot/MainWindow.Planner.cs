@@ -51,14 +51,18 @@ internal sealed partial class MainWindow
         DrawFlow(p);
         DrawTimeline(p);
         var scale = ImGuiHelpers.GlobalScale;
+        var bedStep = p.Steps[Math.Clamp(selectedStep, 0, p.Steps.Count - 1)];
+        // Side by side only when both fit; on a narrow window the bed layout goes below the steps.
+        const float BedColumn = 400, StepsMinimum = 460;
+        if (ImGui.GetContentRegionAvail().X < (BedColumn + StepsMinimum) * scale) { DrawSteps(p); DrawBedCard(bedStep); return; }
         if (ImGui.BeginTable("plannerColumns", 2, ImGuiTableFlags.SizingStretchProp))
         {
             ImGui.TableSetupColumn("steps", ImGuiTableColumnFlags.WidthStretch, 1f);
-            ImGui.TableSetupColumn("bed", ImGuiTableColumnFlags.WidthFixed, 330 * scale);
+            ImGui.TableSetupColumn("bed", ImGuiTableColumnFlags.WidthFixed, BedColumn * scale);
             ImGui.TableNextColumn();
             DrawSteps(p);
             ImGui.TableNextColumn();
-            DrawBedCard(p.Steps[Math.Clamp(selectedStep, 0, p.Steps.Count - 1)]);
+            DrawBedCard(bedStep);
             ImGui.EndTable();
         }
     }
@@ -187,8 +191,10 @@ internal sealed partial class MainWindow
                 ImGui.SameLine(); SeedLabel(step.B, 20);
                 ImGui.SameLine(); ImGui.TextDisabled("→");
                 ImGui.SameLine(); ImGui.PushStyleColor(ImGuiCol.Text, Gold); SeedLabel(step.Result, 20); ImGui.PopStyleColor();
+                // Details on their own line, under the seeds, so they never get squeezed into a narrow column.
                 var size = CrossSizing.Size(p, config.WantedSeeds, PlanChance().Chance).FirstOrDefault(s => s.Step == step);
-                ImGui.SameLine(); ImGui.TextDisabled(size == null ? L.T("{0} dias", step.Days.ToString("0.#"))
+                ImGui.Indent(12 * ImGuiHelpers.GlobalScale);
+                ImGui.TextDisabled(size == null ? L.T("{0} dias", step.Days.ToString("0.#"))
                     : L.T("{0} rodada(s) · {1}+{2} sementes · ~{3} dias", size.Rounds, size.SeedsA, size.SeedsB, size.Days.ToString("0")));
                 if (ImGui.IsItemHovered() && size != null) ImGui.SetTooltip(L.T("Precisa de {0} semente(s) de {1}. Cada rodada: 4 + 4 sementes, ~{2} semente(s) cruzada(s) esperada(s).", size.Needed, seeds.Name(step.Result), size.PerRound.ToString("0.#")));
                 if (step.Efficiency > 0)
@@ -201,6 +207,8 @@ internal sealed partial class MainWindow
                     ImGui.SameLine(); Chip(L.T("ou {0}", string.Join(", ", step.OtherResults.Select(seeds.Name))), Danger);
                     if (ImGui.IsItemHovered()) ImGui.SetTooltip(L.T("Este par tem dois resultados possíveis. Guarde as sementes certas e replante o que vier errado."));
                 }
+                ImGui.Unindent(12 * ImGuiHelpers.GlobalScale);
+                ImGui.Spacing();
                 ImGui.PopID();
             }
             EndCard();
@@ -221,13 +229,20 @@ internal sealed partial class MainWindow
         var outcome = BedLayout.Simulate(order, CrossData.Rules);
         DrawBed(outcome, step);
         ImGui.Spacing();
-        foreach (var o in outcome)
+        if (ImGui.BeginTable("plantingOrder", 3, ImGuiTableFlags.SizingStretchProp, new Vector2(CardWidth(), 0)))
         {
-            ImGui.TextDisabled($"{o.Planting.Step}.");
-            ImGui.SameLine(); ImGui.TextUnformatted(L.T("Canteiro {0}", o.Planting.Bed + 1));
-            ImGui.SameLine(); SeedLabel(o.Planting.Seed, 18);
-            if (o.Crosses) { ImGui.SameLine(); Chip(L.T("cruza com {0}", o.PartnerBed!.Value + 1), Success); }
-            else { ImGui.SameLine(); Chip(L.T("não cruza"), Muted); }
+            ImGui.TableSetupColumn("bed", ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize(L.T("Canteiro {0}", 8)).X + 28 * ImGuiHelpers.GlobalScale);
+            ImGui.TableSetupColumn("seed", ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn("cross", ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize(L.T("cruza com {0}", 8)).X + 18 * ImGuiHelpers.GlobalScale);
+            foreach (var o in outcome)
+            {
+                ImGui.TableNextRow();
+                ImGui.TableNextColumn(); ImGui.TextDisabled($"{o.Planting.Step}."); ImGui.SameLine(); ImGui.TextUnformatted(L.T("Canteiro {0}", o.Planting.Bed + 1));
+                ImGui.TableNextColumn(); var info = seeds.Get(o.Planting.Seed); GameIcon(info.Icon, 18); ImGui.SameLine(); ImGui.TextUnformatted(info.Name);
+                ImGui.TableNextColumn();
+                if (o.Crosses) Chip(L.T("cruza com {0}", o.PartnerBed!.Value + 1), Success); else Chip(L.T("não cruza"), Muted);
+            }
+            ImGui.EndTable();
         }
         ImGui.Spacing();
         ImGui.TextWrapped(L.T("O canteiro 1 é o do canto superior esquerdo. Plante nessa ordem: cada semente nova cruza com a vizinha já plantada. Colha os canteiros que cruzam para obter {0}.", seeds.Name(step.Result)));
@@ -294,7 +309,7 @@ internal sealed partial class MainWindow
         ImGui.TableSetupColumn(L.T("Inventário"), ImGuiTableColumnFlags.WidthFixed, 80 * ImGuiHelpers.GlobalScale);
         ImGui.TableSetupColumn(L.T("Tenho"), ImGuiTableColumnFlags.WidthFixed, 60 * ImGuiHelpers.GlobalScale);
         ImGui.TableSetupColumn(L.T("Como obter"), ImGuiTableColumnFlags.WidthStretch, 1.8f);
-        ImGui.TableSetupColumn(L.T("Usado para"), ImGuiTableColumnFlags.WidthFixed, 130 * ImGuiHelpers.GlobalScale);
+        ImGui.TableSetupColumn(L.T("Usado para"), ImGuiTableColumnFlags.WidthFixed, (4 * 20 + 3 * 10 + 44) * ImGuiHelpers.GlobalScale);
         ImGui.TableHeadersRow();
         foreach (var key in CrossData.AllSeeds(CrossData.Rules).OrderBy(k => seeds.Name(k), StringComparer.CurrentCulture))
         {

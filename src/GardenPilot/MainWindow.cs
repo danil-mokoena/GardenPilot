@@ -17,6 +17,7 @@ internal sealed partial class MainWindow(Configuration config, GardenService gar
     private static readonly string Version = typeof(Plugin).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
         ?? typeof(Plugin).Assembly.GetName().Version!.ToString(3);
     private readonly ISharedImmediateTexture logo = Services.Textures.GetFromManifestResource(Assembly.GetExecutingAssembly(), "GardenPilot.Assets.logo.png");
+    private readonly ISharedImmediateTexture cat = Services.Textures.GetFromManifestResource(Assembly.GetExecutingAssembly(), "GardenPilot.Assets.cat.png");
     private static readonly Stack<(Vector2 Origin, float Width)> cards = new();
 
     public void Open() => open = true;
@@ -114,19 +115,51 @@ internal sealed partial class MainWindow(Configuration config, GardenService gar
         DrawAppearanceSettings();
     }
 
+    // Same layout as FatePilot's About: logo and name, tagline, the cat portrait and the Ko-fi button.
     private void DrawAbout()
     {
         var scale = ImGuiHelpers.GlobalScale;
-        BeginCard("about");
-        CenterNext(120 * scale);
-        if (logo.TryGetWrap(out var texture, out _)) ImGui.Image(texture.Handle, new(120 * scale)); else ImGui.Dummy(new(120 * scale));
-        CenteredText("GardenPilot " + Version, 400 * scale);
-        ImGui.PushStyleColor(ImGuiCol.Text, Gold); CenteredText("Plant the plan. Harvest the rare.", 400 * scale); ImGui.PopStyleColor();
-        CenteredText("By Mokoena", 400 * scale);
-        ImGui.Spacing(); ImGui.Separator(); ImGui.Spacing();
-        ImGui.TextWrapped(L.T("O GardenPilot planeja os cruzamentos e cuida do jardim: rega, colhe e planta pelos menus do próprio jogo, um canteiro por vez, só quando você pede (ou o FatePilot pede). Ele nunca envia nada para lugar nenhum e não coleta telemetria."));
-        ImGui.TextWrapped(L.T("Os dados de sementes e cruzamentos vêm do ffxivgardening.com (2 793 pares confirmados pela comunidade) e ficam embutidos no plugin. Alguns pares têm dois resultados possíveis; o plano avisa quando isso acontece."));
-        EndCard();
+        ImGui.Spacing();
+        CenterNext(210 * scale);
+        ImGui.BeginGroup();
+        if (logo.TryGetWrap(out var texture, out _)) ImGui.Image(texture.Handle, new(42 * scale)); else ImGui.Dummy(new(42 * scale));
+        ImGui.SameLine();
+        ImGui.BeginGroup();
+        ImGui.TextColored(Gold, "G A R D E N P I L O T");
+        ImGui.TextDisabled("By Mokoena");
+        ImGui.EndGroup();
+        ImGui.EndGroup();
+        ImGui.Spacing();
+        CenteredText(L.T("Um plano para cada semente. Um jardim cuidado do jeito certo."), 550 * scale);
+        ImGui.Spacing();
+        var portraitSize = new Vector2(192 * scale);
+        CenterNext(portraitSize.X);
+        var portraitPosition = ImGui.GetCursorScreenPos();
+        if (cat.TryGetWrap(out var catTexture, out _))
+            ImGui.GetWindowDrawList().AddImageRounded(catTexture.Handle, portraitPosition, portraitPosition + portraitSize,
+                Vector2.Zero, Vector2.One, 0xFFFFFFFF, 14 * scale);
+        ImGui.Dummy(portraitSize);
+        ImGui.Spacing();
+        var supportWidth = Dalamud.Interface.Components.ImGuiComponents.GetIconButtonWithTextWidth(FontAwesomeIcon.Heart, "Buy my cat a treat");
+        CenterNext(supportWidth);
+        ImGui.PushStyleColor(ImGuiCol.Button, (Gold * .42f) with { W = 1 });
+        if (Dalamud.Interface.Components.ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Heart, "Buy my cat a treat"))
+            Dalamud.Utility.Util.OpenLink("https://ko-fi.com/mokoena");
+        ImGui.PopStyleColor();
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip("ko-fi.com/mokoena");
+        ImGui.Spacing();
+        ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);
+        CenteredText(L.T("Configurações locais. Sem telemetria própria, conta ou envio de dados pelo GardenPilot."), 560 * scale);
+        ImGui.PopStyleColor();
+        ImGui.Spacing();
+        if (ImGui.CollapsingHeader(L.T("Detalhes do plugin") + "###aboutDetails"))
+        {
+            CenteredText(L.T("Plugin independente para Dalamud. Versão experimental {0}.", Version), 560 * scale);
+            CenteredText(L.T("O GardenPilot planeja os cruzamentos e cuida do jardim: rega, colhe e planta pelos menus do próprio jogo, um canteiro por vez, só quando você pede (ou o FatePilot pede). Ele nunca envia nada para lugar nenhum e não coleta telemetria."), 560 * scale);
+            CenteredText(L.T("Os dados de sementes e cruzamentos vêm do ffxivgardening.com (2 793 pares confirmados pela comunidade) e ficam embutidos no plugin. Alguns pares têm dois resultados possíveis; o plano avisa quando isso acontece."), 560 * scale);
+            CenteredText(L.T("Compilação e testes locais não substituem a validação dentro do jogo."), 560 * scale);
+            CenteredText("/gardenpilot   /gardenpilot care   /gardenpilot stop   /gardenpilot status", 560 * scale);
+        }
     }
 
     // ---- shared look (same building blocks as FatePilot) ----

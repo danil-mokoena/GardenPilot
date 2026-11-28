@@ -1,6 +1,6 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.6.1</Version>
+    <Version>0.6.2</Version>
     <Author>Mokoena</Author>
     <Name>GardenPilot</Name>
     <Punchline>Plant the plan. Harvest the rare.</Punchline>
@@ -16,5 +16,6 @@
   <ItemGroup><ProjectReference Include="../GardenPilot.Core/GardenPilot.Core.csproj" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="Localization/*.json" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="Assets/logo.png" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Assets/cat.png" /></ItemGroup>
   <ItemGroup><Content Include="Assets/icon.png" Link="images/icon.png" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>
