@@ -27,7 +27,7 @@ public interface IGardenGame
     int ItemCount(uint itemId);
 }
 
-public enum JobKind { Care, Plant, Fertilize }
+public enum JobKind { Care, Plant, Fertilize, Probe }  // Probe: open the menu, read it, Quit — never acts
 
 // One bed to visit. Care = harvest if ready (unless kept), else tend. Plant = sow Seed with Soil in an empty bed.
 // Replant: after a successful harvest, sow ReplantSeed with ReplantSoil in the same bed right away.
@@ -40,6 +40,7 @@ public static class MenuDecision
 {
     public static MenuKind Want(BedJob job, IReadOnlyList<MenuKind> options) => job.Kind switch
     {
+        JobKind.Probe => MenuKind.Quit,
         JobKind.Plant => options.Contains(MenuKind.PlantSeeds) ? MenuKind.PlantSeeds : MenuKind.Quit,
         JobKind.Fertilize => options.Contains(MenuKind.Fertilize) && !options.Contains(MenuKind.Harvest) ? MenuKind.Fertilize : MenuKind.Quit,
         _ when job.Harvest && options.Contains(MenuKind.Harvest) => MenuKind.Harvest,
@@ -162,7 +163,7 @@ public sealed class GardenRunner(IGardenGame game)
                 var options = game.MenuOptions;
                 var quit = IndexOf(options, MenuKind.Quit);
                 var header = game.MenuHeaderNumbers;
-                if (!HeaderMatches(header, job))
+                if (job.Kind != JobKind.Probe && !HeaderMatches(header, job))
                 {
                     // The game object for this bed was a guess; the plugin learns the real one from the title. Retry, then give up.
                     if (quit >= 0) game.Choose(quit);
@@ -241,7 +242,7 @@ public sealed class GardenRunner(IGardenGame game)
                 };
                 // The game refuses a second dose within its own cooldown; that is not an error.
                 if (!verified && action == MenuKind.Fertilize && InPhase > TimeSpan.FromSeconds(4)) { Finish(true, L.T("O jogo não aceitou o fertilizante (já fertilizado há pouco?).")); return; }
-                if (verified) { Finish(action != MenuKind.Quit || job.Kind == JobKind.Care, action == MenuKind.Quit ? L.T("Nada a fazer.") : null); return; }
+                if (verified) { Finish(action != MenuKind.Quit || job.Kind is JobKind.Care or JobKind.Probe, job.Kind == JobKind.Probe ? L.T("Teste concluído: menu lido e fechado sem agir.") : action == MenuKind.Quit ? L.T("Nada a fazer.") : null); return; }
                 if (InPhase > TimeSpan.FromSeconds(4))
                     Finish(false, action == MenuKind.PlantSeeds ? L.T("O plantio não apareceu no canteiro.") : L.T("A colheita não foi confirmada."));
                 return;
