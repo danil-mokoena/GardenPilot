@@ -1,0 +1,28 @@
+[
+  {
+    "Author": "Mokoena",
+    "Name": "GardenPilot",
+    "InternalName": "GardenPilot",
+    "AssemblyVersion": "0.6.0.0",
+    "Description": "Gardening planner and caretaker: pick the seed you want and GardenPilot works out the chain of intercrosses, plants it, tends and harvests your garden, all drawn on screen. /gardenpilot",
+    "Punchline": "Plant the plan. Harvest the rare. By Mokoena.",
+    "RepoUrl": "https://github.com/danil-mokoena/GardenPilot",
+    "IconUrl": "https://raw.githubusercontent.com/danil-mokoena/GardenPilot/main/src/GardenPilot/Assets/icon.png",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "Tags": [
+      "gardening",
+      "housing",
+      "planner",
+      "automation",
+      "experimental"
+    ],
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.0/GardenPilot-0.6.0-plugin.zip",
+    "DownloadLinkUpdate": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.0/GardenPilot-0.6.0-plugin.zip",
+    "DownloadLinkTesting": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.0/GardenPilot-0.6.0-plugin.zip",
+    "LastUpdate": 1795872481
+  }
+]
