@@ -180,6 +180,20 @@ Test("Journal: deadlines follow the last care; ready crops count once; unknown p
     GardenJournal.Observe(patches, g.View(), 1, now.AddHours(2));
     Assert(patch.Bed(2).PlantedAt == now.AddHours(1) && patch.Bed(0).LastTendedAt == now);
 });
+Test("Bed colours: kept is blue, ready and healthy green, due or unknown yellow, past wilt + 24 h dead", () =>
+{
+    var now = new DateTime(2026, 11, 28, 12, 0, 0, DateTimeKind.Utc);
+    BedRecord Bed(DateTime? tended, bool keep = false, bool ready = false) =>
+        new() { Crop = "Thavnairian Onion", PlantedAt = now.AddDays(-2), LastTendedAt = tended, KeepUnharvested = keep, Ready = ready };
+    Assert(GardenClock.Condition(new BedRecord(), now) == BedCondition.Empty);
+    Assert(GardenClock.Condition(Bed(now.AddHours(-1)), now) == BedCondition.Healthy, "tended 1 h ago");
+    Assert(GardenClock.Condition(Bed(now.AddHours(-22)), now) == BedCondition.NeedsCare, "2 h before the 24 h wilt");
+    Assert(GardenClock.Condition(Bed(now.AddHours(-30)), now) == BedCondition.NeedsCare, "wilting, not yet withered");
+    Assert(GardenClock.Condition(Bed(now.AddHours(-49)), now) == BedCondition.Dead, "24 h wilt + 24 h withering passed");
+    Assert(GardenClock.Condition(Bed(now.AddHours(-1), keep: true), now) == BedCondition.Kept);
+    Assert(GardenClock.Condition(Bed(now.AddHours(-1), ready: true), now) == BedCondition.Ready);
+    Assert(GardenClock.Condition(new BedRecord { Crop = "Thavnairian Onion" }, now) == BedCondition.NeedsCare, "never seen tended");
+});
 Test("Journal: two patches of one house keep separate records; 0.6.2 keys of that house are dropped", () =>
 {
     var now = new DateTime(2026, 11, 28, 12, 0, 0, DateTimeKind.Utc);
