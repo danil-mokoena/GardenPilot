@@ -180,6 +180,22 @@ Test("Journal: deadlines follow the last care; ready crops count once; unknown p
     GardenJournal.Observe(patches, g.View(), 1, now.AddHours(2));
     Assert(patch.Bed(2).PlantedAt == now.AddHours(1) && patch.Bed(0).LastTendedAt == now);
 });
+Test("Journal: two patches of one house keep separate records; 0.6.2 keys of that house are dropped", () =>
+{
+    var now = new DateTime(2026, 11, 28, 12, 0, 0, DateTimeKind.Utc);
+    var patches = new List<PatchRecord>
+    {
+        new() { Key = "339|25|1|99|0" },        // old shared key: beds of both patches mixed
+        new() { Key = "339|25|2|77|0" },        // another house: untouched
+        new() { Key = "339|in|99|0|pot12", Shape = PatchShape.Flowerpot },
+    };
+    var a = new PatchView("339|25|1|99|f3", "Jardim 1", PatchShape.Deluxe, 0, 0, 0, [new(0, 1, 2)], 1);
+    var b = new PatchView("339|25|1|99|f7", "Jardim 2", PatchShape.Deluxe, 9, 0, 0, [new(0, 0, 0)], 9);
+    GardenJournal.Observe(patches, a, 339, now);
+    GardenJournal.Observe(patches, b, 339, now);
+    var keys = patches.Select(p => p.Key).Order(StringComparer.Ordinal).ToList();
+    Assert(keys.SequenceEqual(["339|25|1|99|f3", "339|25|1|99|f7", "339|25|2|77|0", "339|in|99|0|pot12"]), string.Join(", ", keys));
+});
 
 Test("Replant after harvest sows the same seed with the best soil, only while seeds and soil last", () =>
 {
