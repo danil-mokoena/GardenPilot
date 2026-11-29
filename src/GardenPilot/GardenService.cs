@@ -119,7 +119,7 @@ internal sealed class GardenService
 
     private bool StartSweep(List<PatchView> patches)
     {
-        var jobs = patches.SelectMany(p => CarePlan.Sweep(p, config.Patches.FirstOrDefault(r => r.Key == p.Key), Game.ItemCount, config.ReplantAfterHarvest, config.FertilizeOnCare, config.ReplantForYield)).ToList();
+        var jobs = patches.SelectMany(p => CarePlan.Sweep(p, config.Patches.FirstOrDefault(r => r.Key == p.Key), Game.ItemCount, config.ReplantAfterHarvest, config.FertilizeOnCare, config.ReplantForYield, config.HarvestOnCare)).ToList();
         if (jobs.Count == 0) { Note(L.T("Nada para cuidar: os canteiros estão vazios.")); return false; }
         anchor = Services.Objects.LocalPlayer?.Position;
         notice = null;

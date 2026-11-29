@@ -103,6 +103,11 @@ internal sealed partial class MainWindow
     {
         BeginCard("careOptions");
         CardTitle(FontAwesomeIcon.Magic, L.T("Cuidado automático"));
+        var harvest = config.HarvestOnCare;
+        if (ImGui.Checkbox(L.T("Colher plantas prontas"), ref harvest)) { config.HarvestOnCare = harvest; config.Save(); }
+        Help(L.T("Desligado: o cuidado só trata as plantas e nunca colhe nada. Ligado: colhe tudo que estiver pronto, exceto os canteiros marcados como pai (botão direito no canteiro, ficam azuis). Marque os pais antes de ligar."));
+        if (!config.HarvestOnCare) { ImGui.SameLine(); ImGui.TextColored(Healthy, L.T("Nada é colhido")); }
+        ImGui.BeginDisabled(!config.HarvestOnCare);
         var replant = config.ReplantAfterHarvest;
         if (ImGui.Checkbox(L.T("Replantar depois de colher"), ref replant)) { config.ReplantAfterHarvest = replant; config.Save(); }
         Help(L.T("Logo após colher um canteiro, planta de novo a mesma semente, se ela estiver na bolsa, com a melhor terra que você tiver (Thanalan primeiro, que ajuda a cruzar)."));
@@ -111,6 +116,7 @@ internal sealed partial class MainWindow
         var soilMode = config.ReplantForYield ? 1 : 0;
         ImGui.SetNextItemWidth(220 * ImGuiHelpers.GlobalScale);
         if (ImGui.Combo("###replantSoil", ref soilMode, [L.T("Terra para cruzar (Thanalan)"), L.T("Terra para render (Shroud)")], 2)) { config.ReplantForYield = soilMode == 1; config.Save(); }
+        ImGui.EndDisabled();
         ImGui.EndDisabled();
         Help(L.T("Thanalan grau 3 dá ~89% de chance de cruzar (grau 2 ~71%, grau 1 ~50%). Shroud aumenta quanto a colheita rende, exceto em Blood Pepper, Broombush, Glazenut, Jute e Thavnairian Onion. Nos vasos (que não cruzam) usa Shroud sempre."));
         var fertilize = config.FertilizeOnCare;

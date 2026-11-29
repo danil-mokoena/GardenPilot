@@ -16,6 +16,9 @@ public sealed class Configuration : IPluginConfiguration
     public bool UseInventory { get; set; } = true;
     // Assume seeds that no cross produces (vendor/gathering seeds) can be obtained.
     public bool AssumeSourceSeeds { get; set; } = true;
+    // Harvest ripe crops during care. Off by default (0.7.1): a ripe crossbreed parent was harvested in game
+    // before the player had marked it. Beds marked as parents are never harvested, even when this is on.
+    public bool HarvestOnCare { get; set; }
     // Care options: sow the same seed again right after a harvest; use Fish Meal on growing crops.
     public bool ReplantAfterHarvest { get; set; } = true;
     public bool FertilizeOnCare { get; set; }
