@@ -275,7 +275,8 @@ public static class CarePlan
     // Visit every planted bed: harvest what is ready (unless kept as a parent), tend the rest. With replant,
     // a harvested bed is sown again with the same seed while the bags hold seeds and topsoil for it
     // (Thanalan first: it is the one that helps intercrossing).
-    public static List<BedJob> Sweep(PatchView view, PatchRecord? record, Func<uint, int>? held = null, bool replant = true, bool fertilize = false, bool preferYield = false)
+    // harvest = false (the plugin's default since 0.7.1): ripe crops are left in the ground, only tended.
+    public static List<BedJob> Sweep(PatchView view, PatchRecord? record, Func<uint, int>? held = null, bool replant = true, bool fertilize = false, bool preferYield = false, bool harvestAllowed = true)
     {
         var fishMeal = fertilize && held != null ? held(GardenRunner.FishMeal) : 0;
         var seedsLeft = new Dictionary<uint, int>();
@@ -283,7 +284,7 @@ public static class CarePlan
         var jobs = new List<BedJob>();
         foreach (var slot in view.Slots.Where(s => !s.Empty))
         {
-            var harvest = record?.Beds.FirstOrDefault(b => b.Bed == slot.Bed)?.KeepUnharvested != true;
+            var harvest = harvestAllowed && record?.Beds.FirstOrDefault(b => b.Bed == slot.Bed)?.KeepUnharvested != true;
             string? again = null; uint soil = 0;
             if (held != null && replant && harvest && slot.Mature && slot.Crop is { } crop && CrossData.Seed(crop) is { SeedItemId: > 0 } seed)
             {
