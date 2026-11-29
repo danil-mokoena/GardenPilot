@@ -180,6 +180,14 @@ Test("Journal: deadlines follow the last care; ready crops count once; unknown p
     GardenJournal.Observe(patches, g.View(), 1, now.AddHours(2));
     Assert(patch.Bed(2).PlantedAt == now.AddHours(1) && patch.Bed(0).LastTendedAt == now);
 });
+Test("With harvesting off, a care sweep never harvests a ripe crop: it only opens the bed and quits", () =>
+{
+    var g = new FakeGarden(); g.Beds[0] = ("Curiel Root", 4); g.Beds[1] = ("Thavnairian Onion", 2);
+    var jobs = CarePlan.Sweep(g.View(), null, harvestAllowed: false);
+    Assert(jobs.All(j => !j.Harvest), "no job may harvest");
+    var runner = new GardenRunner(g); runner.Start(jobs); g.Run(runner);
+    Assert(g.Beds[0].Crop == "Curiel Root" && g.Beds[0].Stage == 4, "ripe crop must stay in the ground");
+});
 Test("Bed colours: kept is blue, ready and healthy green, due or unknown yellow, past wilt + 24 h dead", () =>
 {
     var now = new DateTime(2026, 11, 28, 12, 0, 0, DateTimeKind.Utc);
