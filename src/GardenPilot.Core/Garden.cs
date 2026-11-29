@@ -52,6 +52,9 @@ public sealed class PatchRecord
 
 public enum CareKind { Tend, Harvest }
 
+// Empty = grey, Healthy and Ready = green, NeedsCare = yellow, Kept (parent, never harvested) = blue, Dead = red.
+public enum BedCondition { Empty, Healthy, Ready, NeedsCare, Kept, Dead }
+
 public sealed record CareNeed(PatchRecord Patch, BedRecord Bed, CareKind Kind, DateTime? Deadline);
 
 // The journal: what the game shows plus the care GardenPilot (or the player, when seen) performs.
@@ -116,6 +119,23 @@ public static class GardenClock
     }
 
     public static bool IsReady(BedRecord bed, DateTime now) => bed.Crop != null && (bed.Ready || ExpectedReady(bed) <= now);
+
+    // Care is due when the wilt deadline is this close (or unknown, or already passed).
+    public static readonly TimeSpan CareDueWithin = TimeSpan.FromHours(3);
+
+    // One colour per bed, shared by the window and the pins drawn over the garden.
+    // Dead is an estimate from the journal: no care seen before the wilt deadline plus the 24 h until withering.
+    public static BedCondition Condition(BedRecord bed, DateTime now)
+    {
+        if (bed.Crop == null) return BedCondition.Empty;
+        var ready = IsReady(bed, now);
+        var deadline = WiltDeadline(bed);
+        if (!ready && deadline is { } wilt && now > wilt + WitherAfterWilt) return BedCondition.Dead;
+        if (bed.KeepUnharvested) return BedCondition.Kept;
+        if (ready) return BedCondition.Ready;
+        if (bed.Wilted || deadline == null || deadline.Value - now < CareDueWithin) return BedCondition.NeedsCare;
+        return BedCondition.Healthy;
+    }
 
     public static IEnumerable<CareNeed> Needs(IEnumerable<PatchRecord> patches, DateTime now)
     {
