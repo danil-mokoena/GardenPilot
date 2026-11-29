@@ -3,7 +3,7 @@
     "Author": "Mokoena",
     "Name": "GardenPilot",
     "InternalName": "GardenPilot",
-    "AssemblyVersion": "0.6.2.0",
+    "AssemblyVersion": "0.6.3.0",
     "Description": "Gardening planner and caretaker: pick the seed you want and GardenPilot works out the chain of intercrosses, plants it, tends and harvests your garden, all drawn on screen. /gardenpilot",
     "Punchline": "Plant the plan. Harvest the rare. By Mokoena.",
     "RepoUrl": "https://github.com/danil-mokoena/GardenPilot",
@@ -20,9 +20,9 @@
     "IsHide": false,
     "IsTestingExclusive": false,
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.2/GardenPilot-0.6.2-plugin.zip",
-    "DownloadLinkUpdate": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.2/GardenPilot-0.6.2-plugin.zip",
-    "DownloadLinkTesting": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.2/GardenPilot-0.6.2-plugin.zip",
-    "LastUpdate": 1795904556
+    "DownloadLinkInstall": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.3/GardenPilot-0.6.3-plugin.zip",
+    "DownloadLinkUpdate": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.3/GardenPilot-0.6.3-plugin.zip",
+    "DownloadLinkTesting": "https://github.com/danil-mokoena/GardenPilot/releases/download/v0.6.3/GardenPilot-0.6.3-plugin.zip",
+    "LastUpdate": 1795920731
   }
 ]
