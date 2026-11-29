@@ -5,7 +5,7 @@
 
 GardenPilot is an independent Dalamud plugin for FFXIV gardening. Pick the seed you want and it works out the chain of intercrosses from the seeds you can get, plants it, tends and harvests your garden and flowerpots, all drawn on screen. Sister plugin of FatePilot: same look, themes and build/validation pipeline.
 
-**Version:** 0.6.2 · **Dalamud API:** 15 · **Build:** .NET 10 / C# · `/gardenpilot`
+**Version:** 0.6.3 · **Dalamud API:** 15 · **Build:** .NET 10 / C# · `/gardenpilot`
 
 ## Installation
 
@@ -14,6 +14,11 @@ GardenPilot is an independent Dalamud plugin for FFXIV gardening. Pick the seed 
 3. Open `/xlplugins`, search for **GardenPilot** and install it. Open it with `/gardenpilot`.
 
 Optional: [vnavmesh](https://github.com/awgil/ffxiv_navmesh) lets GardenPilot walk to your garden when another plugin (FatePilot) asks for care.
+
+## Fixed in 0.6.3
+
+- **Houses with two or more garden patches.** The Garden page crashed ("An item with the same key has already been added") because both patches reported the same number to the game. Each patch is now identified by its placed furniture, so every patch has its own card and record. Records saved by 0.6.0–0.6.2 for that house were mixing beds from both patches; they are dropped and rebuilt from what the game shows.
+- **Right patch, right bed.** When the game does not give each patch its own number, GardenPilot learns it from the first garden menu it opens there ("Nth Bed, Nth Patch"); from then on every menu must name both the bed and the patch it expects, or nothing is done. A bed opened by mistake is closed untouched.
 
 ## Fixed in 0.6.2
 
