@@ -51,7 +51,7 @@ internal sealed partial class MainWindow
     private void DrawGardenPage()
     {
         var now = DateTime.UtcNow;
-        var live = garden.Nearby.ToDictionary(p => p.Key);
+        var live = garden.Nearby.GroupBy(p => p.Key).ToDictionary(g => g.Key, g => g.First());
         if (config.Patches.All(p => p.Shape == PatchShape.Flowerpot))
         {
             BeginCard("noGarden");

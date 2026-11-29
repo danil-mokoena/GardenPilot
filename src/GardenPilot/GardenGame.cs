@@ -32,6 +32,7 @@ internal sealed unsafe partial class GardenGame : IGardenGame
     private List<PatchFound> patches = [];
     // Which game object answers as which bed, learned from each menu's title ("Nth Bed").
     private readonly Dictionary<ulong, int> learnedBed = [];
+    private readonly Dictionary<string, int> learnedPatch = []; // patch key -> "Nth Patch" read from a menu title
     private (string Patch, ulong Object, int Bed)? lastInteraction;
 
     public GardenGame() => LoadMenuTexts();
@@ -84,6 +85,7 @@ internal sealed unsafe partial class GardenGame : IGardenGame
             beds.Add((shape, new(o.GameObjectId, ((NativeObject*)o.Address)->GimmickId, o.Position)));
         }
         var house = HouseKey(housing);
+        var found = new List<(short Index, Vector3 Center, PatchShape Shape, int Ordinal, List<BedObject> Beds)>();
         foreach (var group in beds.GroupBy(b => furniture.Count == 0 ? (short)-1 : furniture.MinBy(f => Vector3.Distance(f.Position, b.Bed.Position)).Index))
         {
             if (group.Key < 0) continue;
@@ -92,12 +94,22 @@ internal sealed unsafe partial class GardenGame : IGardenGame
             if (members.Count == 0 || members.Select(m => m.Shape).Distinct().Count() != 1) continue;
             var shapeOf = members[0].Shape;
             if (members.Count != (int)shapeOf) continue; // a partly loaded patch is not guessed
-            var ordinal = (int)((members[0].Bed.GimmickId >> 16) & 0xFF);
-            var slots = ReadSlots(outdoor, group.Key, (int)shapeOf);
-            var key = $"{house}|{ordinal}";
-            var label = L.T("Jardim {0}", ordinal + 1);
-            var view = new PatchView(key, label, shapeOf, center.X, center.Y, center.Z, slots, Vector3.Distance(player.Position, center), ordinal + 1);
-            patches.Add(new(view, group.Key, members.Select(m => m.Bed).ToList()));
+            found.Add((group.Key, center, shapeOf, (int)((members[0].Bed.GimmickId >> 16) & 0xFF), members.Select(m => m.Bed).ToList()));
+        }
+        // The key is the placed furniture's index: unique per house and stable while the patch stays put.
+        // The gimmick byte is only trusted as the game's patch number when every patch has a different one
+        // (two patches both reporting 0 were seen in game); otherwise the menu-title check is skipped.
+        var ordinalsUnique = found.Select(f => f.Ordinal).Distinct().Count() == found.Count;
+        var number = 0;
+        foreach (var patch in found.OrderBy(f => f.Index))
+        {
+            number++;
+            var slots = ReadSlots(outdoor, patch.Index, (int)patch.Shape);
+            var key = $"{house}|f{patch.Index}";
+            var patchNumber = learnedPatch.TryGetValue(key, out var learned) ? learned : ordinalsUnique ? patch.Ordinal + 1 : 0;
+            var view = new PatchView(key, L.T("Jardim {0}", number), patch.Shape, patch.Center.X, patch.Center.Y, patch.Center.Z,
+                slots, Vector3.Distance(player.Position, patch.Center), patchNumber);
+            patches.Add(new(view, patch.Index, patch.Beds));
         }
         patches.Sort((a, b) => a.View.Distance.CompareTo(b.View.Distance));
     }
@@ -236,6 +248,16 @@ internal sealed unsafe partial class GardenGame : IGardenGame
     {
         if (lastInteraction is not { } last) return;
         var patch = patches.FirstOrDefault(p => p.View.Key == last.Patch)?.View.PatchNumber ?? 0;
+        if (patch <= 0)
+        {
+            // Patch number not known yet: when the title names the bed we asked for, the other number is this
+            // patch's. Kept only if no other patch of the house already claimed it.
+            var expected = last.Bed + 1;
+            if (!numbers.Contains(expected)) return;
+            var other = numbers[0] == expected ? numbers[1] : numbers[0];
+            if (!learnedPatch.Any(p => p.Key != last.Patch && p.Value == other)) learnedPatch[last.Patch] = other;
+            return;
+        }
         var bed = numbers[0] == patch ? numbers[1] : numbers[1] == patch ? numbers[0] : 0;
         if (bed > 0) learnedBed[last.Object] = bed - 1;
     }

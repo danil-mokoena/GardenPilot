@@ -35,7 +35,7 @@ internal sealed partial class MainWindow
     private void DrawPotsPage()
     {
         var now = DateTime.UtcNow;
-        var live = garden.Nearby.Where(p => p.Shape == PatchShape.Flowerpot).ToDictionary(p => p.Key);
+        var live = garden.Nearby.Where(p => p.Shape == PatchShape.Flowerpot).GroupBy(p => p.Key).ToDictionary(g => g.Key, g => g.First());
         var pots = config.Patches.Where(p => p.Shape == PatchShape.Flowerpot)
             .OrderByDescending(p => live.ContainsKey(p.Key)).ThenBy(p => p.Label, StringComparer.CurrentCulture).ToList();
         if (pots.Count == 0)
