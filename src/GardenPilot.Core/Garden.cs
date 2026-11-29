@@ -12,7 +12,7 @@ public sealed record BedSlot(int Bed, int GardeningRow, int Stage, bool Wilted =
     public bool Mature => !Empty && Stage >= 4;
 }
 
-// One garden patch the player is standing at. Key is stable across sessions (house + patch number).
+// One garden patch the player is standing at. Key is stable across sessions (house + furniture index).
 public sealed record PatchView(string Key, string Label, PatchShape Shape, float X, float Y, float Z, IReadOnlyList<BedSlot> Slots, float Distance, int PatchNumber = 0);
 
 // What GardenPilot remembers about one bed. Times are UTC. Stored only in the plugin's own config.
@@ -59,6 +59,10 @@ public static class GardenJournal
 {
     public static PatchRecord Observe(List<PatchRecord> patches, PatchView view, uint territory, DateTime now)
     {
+        // Up to 0.6.2 a patch was keyed "house|n" by a byte that two patches can share, so their beds were mixed
+        // in one record. Those records are dropped as soon as the same house is seen with the new keys.
+        var house = view.Key.LastIndexOf('|') is var cut and > 0 ? view.Key[..(cut + 1)] : null;
+        if (house != null) patches.RemoveAll(p => p.Key.StartsWith(house, StringComparison.Ordinal) && p.Key.Length > house.Length && p.Key[house.Length..].All(char.IsAsciiDigit));
         var patch = patches.FirstOrDefault(p => p.Key == view.Key);
         if (patch == null) { patch = new() { Key = view.Key }; patches.Add(patch); }
         patch.Label = view.Label; patch.Shape = view.Shape; patch.X = view.X; patch.Y = view.Y; patch.Z = view.Z;
