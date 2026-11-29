@@ -39,6 +39,11 @@ internal sealed unsafe partial class GardenGame : IGardenGame
 
     public DateTime Now => DateTime.UtcNow;
     public IReadOnlyList<PatchView> Patches => patches.Select(p => p.View).ToList();
+
+    // Where each bed stands in the world, numbered like the menus (learned from a title when one was read).
+    public sealed record BedPin(string PatchKey, int Bed, ulong ObjectId, Vector3 Position, bool Pot);
+    public IReadOnlyList<BedPin> Pins => patches.SelectMany(p => p.Beds.Select(b => new BedPin(p.View.Key,
+        p.Indoor ? 0 : learnedBed.TryGetValue(b.ObjectId, out var known) ? known : (int)(b.GimmickId >> 24), b.ObjectId, b.Position, p.Indoor))).ToList();
     public uint Territory => Services.Client.TerritoryType;
 
     // ---- safety ----

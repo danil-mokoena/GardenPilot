@@ -21,6 +21,9 @@ public sealed class Configuration : IPluginConfiguration
     public bool FertilizeOnCare { get; set; }
     // Replant soil: false = Thanalan first (helps intercrossing), true = Shroud first (bigger harvests).
     public bool ReplantForYield { get; set; }
+    // Numbered, coloured pins over each bed of the patch whose crop is targeted (or every patch nearby).
+    public bool ShowMarkers { get; set; } = true;
+    public bool MarkersAlways { get; set; }
     // Planner: how many seeds of the target the plan should produce.
     public int WantedSeeds { get; set; } = 4;
     // The garden journal: patches seen, what each bed holds and when it was last cared for (UTC). Local only.

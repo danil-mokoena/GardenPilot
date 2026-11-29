@@ -12,6 +12,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly GardenService garden;
     private readonly Ipc ipc;
     private readonly MainWindow window;
+    private readonly WorldMarkers markers;
     private DateTime lastError = DateTime.MinValue;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
@@ -22,8 +23,10 @@ public sealed class Plugin : IDalamudPlugin
         garden = new(config);
         ipc = new(garden);
         window = new(config, garden);
+        markers = new(config, garden);
         Services.Commands.AddHandler("/gardenpilot", new CommandInfo(OnCommand) { HelpMessage = Usage });
         Services.Framework.Update += Update;
+        Services.Plugin.UiBuilder.Draw += markers.Draw;
         Services.Plugin.UiBuilder.Draw += window.Draw;
         Services.Plugin.UiBuilder.OpenMainUi += window.Open;
         Services.Plugin.UiBuilder.OpenConfigUi += window.Open;
@@ -54,6 +57,7 @@ public sealed class Plugin : IDalamudPlugin
     public void Dispose()
     {
         Services.Framework.Update -= Update;
+        Services.Plugin.UiBuilder.Draw -= markers.Draw;
         Services.Plugin.UiBuilder.Draw -= window.Draw;
         Services.Plugin.UiBuilder.OpenMainUi -= window.Open;
         Services.Plugin.UiBuilder.OpenConfigUi -= window.Open;

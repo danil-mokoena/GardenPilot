@@ -17,34 +17,41 @@ internal sealed partial class MainWindow
     private static readonly Vector4 Soil = new(.24f, .17f, .11f, 1);
     private static readonly Vector4 SoilDark = new(.16f, .11f, .07f, 1);
 
-    private enum BedLook { Empty, Unknown, Healthy, Soon, Urgent, Ready, Kept }
+    // Same colours as the pins over the garden: green healthy or ready, yellow needs care, blue kept as a parent, red dead.
+    private enum BedLook { Empty, Healthy, Urgent, Ready, Kept, Dead }
 
     private sealed record BedState(BedRecord Record, BedSlot? Live, BedLook Look, float Growth, string Line, DateTime? Deadline);
 
+    private static readonly Vector4 NeedsCare = new(.98f, .86f, .28f, 1);
+    private static readonly Vector4 KeptBlue = new(.40f, .68f, 1f, 1);
+
     private BedState StateOf(BedRecord bed, BedSlot? live, DateTime now)
     {
-        if (bed.Crop == null) return new(bed, live, BedLook.Empty, 0, L.T("Vazio"), null);
-        var grow = CrossData.Seed(bed.Crop)?.GrowDays ?? 5;
+        var condition = GardenClock.Condition(bed, now);
+        if (condition == BedCondition.Empty) return new(bed, live, BedLook.Empty, 0, L.T("Vazio"), null);
+        var grow = CrossData.Seed(bed.Crop!)?.GrowDays ?? 5;
         var growth = bed.PlantedAt is { } planted ? (float)Math.Clamp((now - planted).TotalDays / grow, 0, 1)
             : live != null ? Math.Clamp(live.Stage / 4f, 0, 1) : -1;
-        if (GardenClock.IsReady(bed, now))
-            return new(bed, live, bed.KeepUnharvested ? BedLook.Kept : BedLook.Ready, 1, bed.KeepUnharvested ? L.T("Pronta · guardada como pai") : L.T("Pronta para colher"), null);
         var deadline = GardenClock.WiltDeadline(bed);
-        if (deadline == null) return new(bed, live, BedLook.Unknown, growth, L.T("Prazo desconhecido: cuide uma vez"), null);
-        var left = deadline.Value - now;
-        var look = left < TimeSpan.FromHours(3) ? BedLook.Urgent : left < TimeSpan.FromHours(12) ? BedLook.Soon : BedLook.Healthy;
-        var line = left <= TimeSpan.Zero ? L.T("Murchando: cuide já") : L.T("Cuidar em {0}", GardenService.Format(left));
-        return new(bed, live, look, growth, line, deadline);
+        var care = deadline == null ? L.T("Prazo desconhecido: cuide uma vez")
+            : deadline.Value <= now ? L.T("Murchando: cuide já") : L.T("Cuidar em {0}", GardenService.Format(deadline.Value - now));
+        var ready = GardenClock.IsReady(bed, now);
+        return condition switch
+        {
+            BedCondition.Dead => new(bed, live, BedLook.Dead, growth, L.T("Provavelmente morta: nenhum cuidado visto a tempo"), deadline),
+            BedCondition.Kept => new(bed, live, BedLook.Kept, ready ? 1 : growth, ready ? L.T("Pronta · guardada como pai") : L.T("Guardada como pai") + " · " + care, ready ? null : deadline),
+            BedCondition.Ready => new(bed, live, BedLook.Ready, 1, L.T("Pronta para colher"), null),
+            BedCondition.NeedsCare => new(bed, live, BedLook.Urgent, growth, care, deadline),
+            _ => new(bed, live, BedLook.Healthy, growth, care, deadline),
+        };
     }
 
     private static Vector4 ColorOf(BedLook look) => look switch
     {
-        BedLook.Ready => Gold,
-        BedLook.Kept => new(.75f, .65f, .98f, 1),
-        BedLook.Urgent => Danger,
-        BedLook.Soon => Warning,
-        BedLook.Healthy => Healthy,
-        BedLook.Unknown => Muted,
+        BedLook.Ready or BedLook.Healthy => Healthy,
+        BedLook.Kept => KeptBlue,
+        BedLook.Urgent => NeedsCare,
+        BedLook.Dead => Danger,
         _ => Muted with { W = .35f },
     };
 
@@ -61,6 +68,7 @@ internal sealed partial class MainWindow
         }
         DrawGardenOverview(now);
         DrawCareOptions();
+        DrawMarkerOptions();
         foreach (var patch in config.Patches.Where(p => p.Shape != PatchShape.Flowerpot).OrderByDescending(p => live.ContainsKey(p.Key)).ThenBy(p => p.Label, StringComparer.CurrentCulture))
             DrawPatchCard(patch, live.GetValueOrDefault(patch.Key), now);
         if (garden.Log.Count > 0)
@@ -70,6 +78,25 @@ internal sealed partial class MainWindow
             foreach (var line in garden.Log.TakeLast(8).Reverse()) ImGui.TextDisabled(line);
             EndCard();
         }
+    }
+
+    private void DrawMarkerOptions()
+    {
+        BeginCard("markerOptions");
+        CardTitle(FontAwesomeIcon.MapMarkerAlt, L.T("Números no jardim"));
+        var show = config.ShowMarkers;
+        if (ImGui.Checkbox(L.T("Mostrar número e cor sobre cada canteiro"), ref show)) { config.ShowMarkers = show; config.Save(); }
+        Help(L.T("Ao selecionar uma planta, todos os canteiros daquele jardim mostram o número e a cor do estado. As cores vêm do registro do GardenPilot: cuidados feitos à mão sem o GardenPilot aberto não são vistos."));
+        ImGui.SameLine();
+        ImGui.BeginDisabled(!config.ShowMarkers);
+        var always = config.MarkersAlways;
+        if (ImGui.Checkbox(L.T("Sempre, sem precisar selecionar"), ref always)) { config.MarkersAlways = always; config.Save(); }
+        ImGui.EndDisabled();
+        Chip(L.T("Saudável / pronta"), Healthy); ImGui.SameLine();
+        Chip(L.T("Precisa de cuidado"), NeedsCare); ImGui.SameLine();
+        Chip(L.T("Guardada como pai"), KeptBlue); ImGui.SameLine();
+        Chip(L.T("Morta"), Danger);
+        EndCard();
     }
 
     private void DrawCareOptions()
@@ -215,7 +242,9 @@ internal sealed partial class MainWindow
                 draw.AddImageRounded(tex.Handle, center - new Vector2(radius * .78f), center + new Vector2(radius * .78f), Vector2.Zero, Vector2.One, uint.MaxValue, radius);
             var line = state.Look switch
             {
-                BedLook.Ready or BedLook.Kept => L.T("Pronta"),
+                BedLook.Dead => L.T("Morta"),
+                BedLook.Ready => L.T("Pronta"),
+                BedLook.Kept when GardenClock.IsReady(state.Record, DateTime.UtcNow) => L.T("Pronta"),
                 _ when state.Deadline is { } d => GardenService.Format(d - DateTime.UtcNow),
                 _ => "?",
             };
